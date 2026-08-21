@@ -1,139 +1,114 @@
 import 'package:flutter/material.dart';
-import 'package:google_fonts/google_fonts.dart';
+import '../theme/app_colors.dart';
+import 'common.dart';
 
 class ProcessSection extends StatelessWidget {
   const ProcessSection({super.key});
 
-  Widget _step(BuildContext context, String num, String title, String desc) {
-    return Container(
-      padding: const EdgeInsets.all(20),
-      decoration: BoxDecoration(
-        color: Colors.white,
-        borderRadius: BorderRadius.circular(18),
-        border: Border.all(
-          color: Theme.of(context).primaryColor.withValues(alpha: 0.12),
-        ),
-        boxShadow: [
-          BoxShadow(
-            color: const Color(0xFF132238).withValues(alpha: 0.08),
-            blurRadius: 18,
-            offset: const Offset(0, 8),
-          ),
-        ],
-      ),
-      child: Row(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Container(
-            width: 44,
-            height: 44,
-            decoration: BoxDecoration(
-              color: Theme.of(context).primaryColor,
-              borderRadius: BorderRadius.circular(999),
-            ),
-            alignment: Alignment.center,
-            child: Text(
-              num,
-              style: GoogleFonts.spaceGrotesk(
-                color: Colors.white,
-                fontWeight: FontWeight.w700,
-                fontSize: 20,
-              ),
-            ),
-          ),
-          const SizedBox(width: 14),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  title,
-                  style: GoogleFonts.spaceGrotesk(
-                    fontSize: 24,
-                    color: const Color(0xFF0F2038),
-                    fontWeight: FontWeight.w700,
-                  ),
-                ),
-                const SizedBox(height: 6),
-                Text(
-                  desc,
-                  style: GoogleFonts.manrope(
-                    fontSize: 15,
-                    height: 1.65,
-                    color: const Color(0xFF3E536D),
-                  ),
-                ),
-              ],
-            ),
-          ),
-        ],
-      ),
-    );
-  }
+  static const _steps = [
+    (
+      '01',
+      'Discovery call',
+      "Tell us the module, tool, or project challenge you're facing.",
+    ),
+    (
+      '02',
+      'Consultant match',
+      "We pair you with a senior consultant who's shipped this exact work before.",
+    ),
+    (
+      '03',
+      'Kickoff session',
+      'First live session scheduled inside your working window, GCC or US.',
+    ),
+    (
+      '04',
+      'Ongoing support',
+      'Hourly, monthly, or full AMS coverage — scaled to what you need.',
+    ),
+    (
+      '05',
+      'Review & scale',
+      'Regular check-ins to adjust scope as your project or rollout evolves.',
+    ),
+  ];
 
   @override
   Widget build(BuildContext context) {
     return Container(
-      padding: const EdgeInsets.symmetric(vertical: 56, horizontal: 24),
-      child: Center(
-        child: ConstrainedBox(
-          constraints: const BoxConstraints(maxWidth: 1000),
-          child: Column(
-            children: [
-              Text(
-                'OUR PROCESS',
-                style: GoogleFonts.manrope(
-                  fontSize: 12,
-                  color: const Color(0xFF607489),
-                  letterSpacing: 1.2,
-                  fontWeight: FontWeight.w800,
-                ),
-              ),
-              const SizedBox(height: 10),
-              Text(
-                'From Discovery to Scalable Delivery',
-                textAlign: TextAlign.center,
-                style: GoogleFonts.spaceGrotesk(
-                  fontSize: 36,
-                  color: const Color(0xFF0F2037),
-                  fontWeight: FontWeight.w700,
-                ),
-              ),
-              const SizedBox(height: 24),
-              Column(
-                children: [
-                  _step(
-                    context,
-                    '1',
-                    'Discovery Call',
-                    'We align on goals, constraints, and expected outcomes in a focused 30-minute consultation.',
-                  ),
-                  const SizedBox(height: 14),
-                  _step(
-                    context,
-                    '2',
-                    'Solution Design',
-                    'Our architects create a clear roadmap with milestones, responsibilities, and measurable outcomes.',
-                  ),
-                  const SizedBox(height: 14),
-                  _step(
-                    context,
-                    '3',
-                    'Agile Execution',
-                    'We build in short iterations with frequent demos, quality checks, and transparent progress reporting.',
-                  ),
-                  const SizedBox(height: 14),
-                  _step(
-                    context,
-                    '4',
-                    'Launch and Scale',
-                    'We deploy, monitor, and optimize your product while helping your team and infrastructure scale safely.',
-                  ),
-                ],
-              ),
-            ],
-          ),
+      decoration: const BoxDecoration(
+        color: AppColors.bg,
+        border: Border(top: BorderSide(color: AppColors.line)),
+      ),
+      child: SectionWrap(
+        padding: const EdgeInsets.symmetric(vertical: 96, horizontal: 32),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            const SectionHead(
+              eyebrow: 'How It Works',
+              title: 'From first call to ongoing coverage.',
+            ),
+            const SizedBox(height: 48),
+            LayoutBuilder(
+              builder: (context, constraints) {
+                final cols = constraints.maxWidth < 640
+                    ? 2
+                    : constraints.maxWidth < 920
+                    ? 3
+                    : 5;
+                const gap = 24.0;
+                final itemWidth =
+                    (constraints.maxWidth - gap * (cols - 1)) / cols;
+                return Wrap(
+                  spacing: gap,
+                  runSpacing: 28,
+                  children: [
+                    for (final s in _steps)
+                      SizedBox(
+                        width: itemWidth,
+                        child: _ProcessStep(num: s.$1, title: s.$2, desc: s.$3),
+                      ),
+                  ],
+                );
+              },
+            ),
+          ],
         ),
+      ),
+    );
+  }
+}
+
+class _ProcessStep extends StatelessWidget {
+  final String num;
+  final String title;
+  final String desc;
+  const _ProcessStep({
+    required this.num,
+    required this.title,
+    required this.desc,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: const EdgeInsets.only(top: 16),
+      decoration: const BoxDecoration(
+        border: Border(top: BorderSide(color: AppColors.accentBlue, width: 2)),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(num, style: monoStyle(fontSize: 12, color: AppColors.inkSoft)),
+          const SizedBox(height: 8),
+          Text(title, style: headingStyle(fontSize: 16.5)),
+          const SizedBox(height: 6),
+          Text(
+            desc,
+            style: bodyStyle(fontSize: 13.5, color: AppColors.inkSoft),
+          ),
+        ],
       ),
     );
   }

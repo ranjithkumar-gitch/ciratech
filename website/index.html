@@ -1,0 +1,665 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CIRA Tech Systems — SAP Delivery &amp; Job Support, GCC to US</title>
+<link rel="icon" type="image/png" href="../assets/cira.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#FAF8F3;
+    --panel:#FFFFFF;
+    --panel-alt:#F1ECE0;
+    --ink:#17223B;
+    --ink-soft:#525C72;
+    --navy:#1B2A4A;
+    --navy-deep:#101A30;
+    --teal:#0F5C56;
+    --gold:#C89B3C;
+    --gold-soft:#EBDCB4;
+    --line:#E1D9C6;
+    --radius:2px;
+    --maxw:1180px;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--ink);
+    font-family:'IBM Plex Sans',sans-serif;
+    font-size:16px;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3,h4{
+    font-family:'Fraunces',serif;
+    color:var(--navy-deep);
+    margin:0 0 .4em 0;
+    font-weight:600;
+    letter-spacing:-0.01em;
+  }
+  p{margin:0 0 1em 0;}
+  a{color:inherit;text-decoration:none;}
+  .mono{font-family:'IBM Plex Mono',monospace;}
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 32px;}
+  .eyebrow{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:12px;
+    letter-spacing:.14em;
+    text-transform:uppercase;
+    color:var(--teal);
+    display:flex;align-items:center;gap:10px;
+    margin-bottom:14px;
+  }
+  .eyebrow::before{content:"";width:22px;height:1px;background:var(--gold);display:inline-block;}
+  section{padding:96px 0;border-top:1px solid var(--line);}
+  #home{border-top:none;}
+  ::selection{background:var(--gold-soft);}
+
+  /* ---- Nav ---- */
+  header{
+    position:sticky;top:0;z-index:100;
+    background:rgba(250,248,243,.92);
+    backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--line);
+  }
+  .navbar{
+    max-width:var(--maxw);margin:0 auto;padding:18px 32px;
+    display:flex;align-items:center;justify-content:space-between;
+  }
+  .brand{display:flex;align-items:center;gap:6px;font-family:'Fraunces',serif;font-weight:600;font-size:20px;color:var(--navy-deep);}
+  .brand .mark{
+    width:44px;height:44px;display:block;object-fit:contain;
+  }
+  nav.links{display:flex;gap:30px;align-items:center;}
+  nav.links a{
+    font-size:13.5px;font-weight:500;color:var(--ink-soft);
+    padding:6px 2px;border-bottom:2px solid transparent;
+    transition:color .2s,border-color .2s;
+  }
+  nav.links a:hover, nav.links a.active{color:var(--navy-deep);border-color:var(--gold);}
+  .nav-cta{
+    background:var(--navy-deep);color:#fff !important;
+    padding:10px 18px;font-size:13px;font-weight:600;
+    border-radius:var(--radius);
+  }
+  .nav-cta:hover{background:var(--teal);}
+  .burger{display:none;background:none;border:1px solid var(--line);border-radius:4px;padding:8px 10px;cursor:pointer;}
+  .burger span{display:block;width:18px;height:2px;background:var(--navy-deep);margin:3px 0;}
+
+  /* ---- Hero ---- */
+  #home{padding-top:64px;padding-bottom:0;}
+  .hero{
+    display:grid;grid-template-columns:1.1fr .9fr;gap:56px;align-items:center;
+    padding-bottom:64px;
+  }
+  .hero h1{font-size:52px;line-height:1.06;max-width:620px;}
+  .hero h1 .accent{color:var(--teal);}
+  .hero p.lead{font-size:17.5px;color:var(--ink-soft);max-width:480px;}
+  .hero-ctas{display:flex;gap:14px;margin-top:28px;flex-wrap:wrap;}
+  .btn{
+    display:inline-flex;align-items:center;gap:8px;
+    padding:13px 24px;font-size:14px;font-weight:600;
+    border-radius:var(--radius);cursor:pointer;border:1px solid transparent;
+    transition:transform .15s ease, background .2s, color .2s;
+  }
+  .btn:hover{transform:translateY(-1px);}
+  .btn-primary{background:var(--navy-deep);color:#fff;}
+  .btn-primary:hover{background:var(--teal);}
+  .btn-ghost{border-color:var(--navy-deep);color:var(--navy-deep);}
+  .btn-ghost:hover{background:var(--navy-deep);color:#fff;}
+
+  .stamp-row{display:flex;gap:10px;margin-top:36px;flex-wrap:wrap;}
+  .stamp{
+    font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.08em;
+    border:1px solid var(--gold);color:var(--navy-deep);
+    padding:6px 12px;border-radius:20px;text-transform:uppercase;
+  }
+
+  /* hero visual: ticket card */
+  .ticket{
+    background:var(--navy-deep);color:#fff;border-radius:8px;
+    padding:26px 26px 22px;position:relative;overflow:hidden;
+    box-shadow:0 30px 60px -20px rgba(16,26,48,.45);
+  }
+  .ticket::before{
+    content:"";position:absolute;right:-40px;top:-40px;width:160px;height:160px;
+    border-radius:50%;background:radial-gradient(circle,var(--teal) 0%,transparent 70%);opacity:.5;
+  }
+  .ticket-top{display:flex;justify-content:space-between;align-items:flex-start;position:relative;}
+  .ticket-top .tlabel{font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.1em;color:var(--gold-soft);text-transform:uppercase;}
+  .ticket-top .tid{font-family:'IBM Plex Mono',monospace;font-size:11px;color:rgba(255,255,255,.5);}
+  .ticket h3{color:#fff;font-size:22px;margin:18px 0 4px;position:relative;}
+  .ticket .sub{color:rgba(255,255,255,.65);font-size:13.5px;margin-bottom:20px;}
+  .ticket-divider{border-top:1px dashed rgba(255,255,255,.25);margin:18px 0;position:relative;}
+  .ticket-divider::before,.ticket-divider::after{
+    content:"";position:absolute;top:-9px;width:18px;height:18px;background:var(--bg);border-radius:50%;
+  }
+  .ticket-divider::before{left:-44px;}
+  .ticket-divider::after{right:-44px;}
+  .clocks{display:flex;justify-content:space-between;gap:12px;position:relative;}
+  .clock{text-align:left;}
+  .clock .zone{font-family:'IBM Plex Mono',monospace;font-size:10.5px;color:rgba(255,255,255,.55);letter-spacing:.08em;text-transform:uppercase;}
+  .clock .time{font-family:'IBM Plex Mono',monospace;font-size:19px;color:var(--gold-soft);margin-top:4px;}
+  .ticket-foot{margin-top:20px;display:flex;align-items:center;gap:8px;font-size:12.5px;color:rgba(255,255,255,.7);position:relative;}
+  .dot{width:7px;height:7px;border-radius:50%;background:#5FCB8A;box-shadow:0 0 0 3px rgba(95,203,138,.25);}
+
+  /* ---- Section headers ---- */
+  .sec-head{max-width:640px;margin-bottom:52px;}
+  .sec-head h2{font-size:36px;}
+  .sec-head p{color:var(--ink-soft);font-size:16px;}
+
+  /* ---- About stats ---- */
+  #about .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:start;}
+  #about .about-copy p{color:var(--ink-soft);font-size:16px;}
+  .stat-grid{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);border:1px solid var(--line);}
+  .stat{background:var(--panel);padding:26px 22px;}
+  .stat .num{font-family:'Fraunces',serif;font-size:32px;color:var(--navy-deep);}
+  .stat .lbl{font-size:12.5px;color:var(--ink-soft);margin-top:4px;}
+
+  /* ---- Services ---- */
+  .service-panels{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);border:1px solid var(--line);}
+  .panel{background:var(--panel);padding:44px 40px;}
+  .panel .ptag{
+    font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--teal);letter-spacing:.1em;
+    text-transform:uppercase;margin-bottom:10px;display:block;
+  }
+  .panel h3{font-size:25px;margin-bottom:10px;}
+  .panel p.desc{color:var(--ink-soft);font-size:15px;}
+  .taglist{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 22px;}
+  .tag{
+    font-family:'IBM Plex Mono',monospace;font-size:11.5px;background:var(--panel-alt);
+    padding:5px 10px;border-radius:3px;color:var(--ink-soft);
+  }
+  .checklist{list-style:none;margin:0;padding:0;}
+  .checklist li{
+    padding-left:22px;position:relative;margin-bottom:10px;font-size:14.5px;color:var(--ink);
+  }
+  .checklist li::before{content:"✓";position:absolute;left:0;color:var(--gold);font-weight:700;}
+  .panel-cta{margin-top:24px;font-size:13.5px;font-weight:600;color:var(--navy-deep);display:inline-flex;align-items:center;gap:6px;border-bottom:1px solid var(--gold);padding-bottom:2px;}
+
+  /* ---- Global reach / clock strip signature ---- */
+  #reach{background:var(--navy-deep);color:#fff;border-top:none;}
+  #reach .sec-head h2{color:#fff;}
+  #reach .sec-head p{color:rgba(255,255,255,.6);}
+  #reach .eyebrow{color:var(--gold-soft);}
+  #reach .eyebrow::before{background:var(--gold-soft);}
+  .zone-strip{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.12);}
+  .zone-card{background:rgba(255,255,255,.03);padding:30px 28px;}
+  .zone-card .zc-city{font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.55);}
+  .zone-card .zc-time{font-family:'Fraunces',serif;font-size:40px;color:var(--gold-soft);margin:10px 0 6px;}
+  .zone-card .zc-note{font-size:13px;color:rgba(255,255,255,.55);}
+  .reach-foot{margin-top:36px;display:flex;gap:10px;align-items:center;font-size:13.5px;color:rgba(255,255,255,.75);}
+
+  /* ---- Industries ---- */
+  .industry-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);}
+  .icard{background:var(--panel);padding:32px 28px;}
+  .icard .iflag{font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--gold);letter-spacing:.08em;text-transform:uppercase;margin-bottom:12px;}
+  .icard h4{font-size:19px;margin-bottom:8px;}
+  .icard p{color:var(--ink-soft);font-size:14.5px;margin-bottom:0;}
+
+  /* ---- Process ---- */
+  .process-row{display:grid;grid-template-columns:repeat(5,1fr);gap:24px;}
+  .pstep{border-top:2px solid var(--gold);padding-top:16px;}
+  .pstep .pnum{font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--ink-soft);}
+  .pstep h4{font-size:16.5px;margin:8px 0 6px;}
+  .pstep p{font-size:13.5px;color:var(--ink-soft);margin:0;}
+
+  /* ---- Testimonials (sample slots) ---- */
+  .testi-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;}
+  .testi{
+    background:var(--panel);border:1px solid var(--line);padding:26px 24px;
+    display:flex;flex-direction:column;justify-content:space-between;min-height:190px;
+  }
+  .testi q{font-size:15px;color:var(--ink);font-style:normal;line-height:1.6;}
+  .testi .who{margin-top:16px;font-size:12.5px;color:var(--ink-soft);font-family:'IBM Plex Mono',monospace;}
+  .testi-note{margin-top:28px;font-size:12.5px;color:var(--ink-soft);font-family:'IBM Plex Mono',monospace;}
+
+  /* ---- Contact ---- */
+  #contact{background:var(--panel-alt);}
+  .contact-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:56px;}
+  .contact-info .row{margin-bottom:26px;}
+  .contact-info .row .k{font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--teal);margin-bottom:6px;}
+  .contact-info .row .v{font-size:15.5px;color:var(--ink);}
+  form{background:var(--panel);border:1px solid var(--line);padding:32px;}
+  .form-row{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px;}
+  .field{display:flex;flex-direction:column;gap:6px;}
+  .field.full{grid-column:1/-1;}
+  label{font-size:12.5px;font-weight:600;color:var(--ink-soft);}
+  input,select,textarea{
+    font-family:'IBM Plex Sans',sans-serif;font-size:14.5px;
+    border:1px solid var(--line);border-radius:3px;padding:11px 12px;background:#fff;color:var(--ink);
+  }
+  input:focus,select:focus,textarea:focus{outline:2px solid var(--gold);outline-offset:1px;border-color:var(--gold);}
+  textarea{resize:vertical;min-height:100px;}
+  .submit-row{display:flex;align-items:center;gap:16px;margin-top:6px;}
+  .form-note{font-size:12px;color:var(--ink-soft);}
+
+  footer{border-top:1px solid var(--line);padding:48px 0 28px;}
+  .foot-grid{display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:24px;}
+  .foot-links{display:flex;gap:28px;flex-wrap:wrap;}
+  .foot-links a{font-size:13.5px;color:var(--ink-soft);}
+  .foot-links a:hover{color:var(--navy-deep);}
+  .li-link{display:inline-flex;align-items:center;gap:6px;}
+  .li-link svg{display:block;fill:currentColor;}
+  .foot-bottom{margin-top:36px;display:flex;justify-content:space-between;font-size:12.5px;color:var(--ink-soft);flex-wrap:wrap;gap:10px;}
+
+  @media (max-width:920px){
+    nav.links{display:none;}
+    .burger{display:block;}
+    .hero{grid-template-columns:1fr;}
+    .hero h1{font-size:38px;}
+    #about .about-grid{grid-template-columns:1fr;gap:36px;}
+    .service-panels{grid-template-columns:1fr;}
+    .zone-strip{grid-template-columns:1fr;}
+    .industry-grid{grid-template-columns:1fr;}
+    .process-row{grid-template-columns:1fr 1fr;}
+    .testi-grid{grid-template-columns:1fr;}
+    .contact-grid{grid-template-columns:1fr;}
+    .form-row{grid-template-columns:1fr;}
+    section{padding:64px 0;}
+  }
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto;}
+    *{transition:none !important;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="navbar">
+    <div class="brand"><img class="mark" src="../assets/cira.png" alt="CIRA Tech Systems"> CIRA <span style="color:var(--gold);font-weight:400;">Tech Systems</span></div>
+    <nav class="links" id="navLinks">
+      <a href="#home">Home</a>
+      <a href="#about">About</a>
+      <a href="#job-support">Job Support</a>
+      <a href="#sap">SAP Services</a>
+      <a href="#reach">Global Reach</a>
+      <a href="#industries">Markets</a>
+      <a class="li-link" href="https://www.linkedin.com/company/cira-tech-systems-opc-private-limited/" target="_blank" rel="noopener"><svg width="15" height="15" viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>LinkedIn</a>
+      <a href="#contact" class="nav-cta">Book a Session</a>
+    </nav>
+    <button class="burger" id="burger" aria-label="Menu"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<!-- HOME / HERO -->
+<section id="home">
+  <div class="wrap">
+    <div class="hero">
+      <div>
+        <div class="eyebrow">Remote &middot; Real-Time &middot; GCC + US</div>
+        <h1>Wherever the deadline lives, <span class="accent">our experts are already awake.</span></h1>
+        <p class="lead">CIRA pairs working professionals with senior consultants for live, 1-on-1 job support — and helps enterprises implement, migrate, and run SAP. Built around the working hours of the Gulf and the United States, not around ours.</p>
+        <div class="hero-ctas">
+          <a href="#contact" class="btn btn-primary">Book a Free Session</a>
+          <a href="#sap" class="btn btn-ghost">Talk to Our SAP Team</a>
+        </div>
+        <div class="stamp-row">
+          <span class="stamp">UAE</span>
+          <span class="stamp">Saudi Arabia</span>
+          <span class="stamp">Qatar</span>
+          <span class="stamp">United States</span>
+          <span class="stamp">S/4HANA</span>
+        </div>
+      </div>
+      <div class="ticket">
+        <div class="ticket-top">
+          <div>
+            <div class="tlabel">Active Session</div>
+            <div class="tid">SESSION #MER-2214</div>
+          </div>
+          <div class="tid">1:1 · LIVE</div>
+        </div>
+        <h3>SAP MM &mdash; Job Support</h3>
+        <div class="sub">Consultant matched · Purchase order workflow</div>
+        <div class="ticket-divider"></div>
+        <div class="clocks">
+          <div class="clock">
+            <div class="zone">Hyderabad</div>
+            <div class="time" id="clock-ist">--:--</div>
+          </div>
+          <div class="clock">
+            <div class="zone">Dubai</div>
+            <div class="time" id="clock-gcc">--:--</div>
+          </div>
+          <div class="clock">
+            <div class="zone">New York</div>
+            <div class="time" id="clock-us">--:--</div>
+          </div>
+        </div>
+        <div class="ticket-foot"><span class="dot"></span> A consultant is online right now</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="wrap">
+    <div class="about-grid">
+      <div>
+        <div class="eyebrow">About CIRA</div>
+        <h2>One team, two clocks, no gaps.</h2>
+      </div>
+      <div class="about-copy">
+        <p>CIRA Tech Systems was built for professionals and enterprises who operate across time zones — engineers taking on new SAP modules mid-project, teams rolling out S/4HANA across a Gulf headquarters and a US subsidiary, or a consultant who needs a second set of eyes at 11pm their time and 1:30pm ours.</p>
+        <p>We combine hands-on 1:1 job support with full SAP implementation and application management services, delivered by senior consultants who work the hours the GCC and US markets actually run on.</p>
+      </div>
+    </div>
+    <div class="stat-grid" style="margin-top:48px;">
+      <div class="stat"><div class="num">24/7</div><div class="lbl">Coverage across GCC &amp; US hours</div></div>
+      <div class="stat"><div class="num">20+</div><div class="lbl">Technologies &amp; SAP modules supported</div></div>
+      <div class="stat"><div class="num">1:1</div><div class="lbl">Sessions, not ticket queues</div></div>
+      <div class="stat"><div class="num">2</div><div class="lbl">Markets served end-to-end: GCC and US</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES: JOB SUPPORT + SAP -->
+<section id="services" style="padding-bottom:0;">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow">What We Do</div>
+      <h2>Two services. One standard of support.</h2>
+      <p>Whether you're an individual navigating a live project, or an enterprise running SAP across borders, you get the same thing: a senior consultant, matched to your problem, on your schedule.</p>
+    </div>
+  </div>
+  <div class="wrap" style="padding:0;">
+    <div class="service-panels">
+      <div class="panel" id="job-support">
+        <span class="ptag">For Professionals</span>
+        <h3>Job Support</h3>
+        <p class="desc">Real-time, 1-on-1 remote support for working professionals and new hires facing live project challenges — across multiple domains and tools.</p>
+        <div class="taglist">
+          <span class="tag">Java</span><span class="tag">Python</span><span class="tag">AWS</span><span class="tag">Azure</span>
+          <span class="tag">DevOps</span><span class="tag">Salesforce</span><span class="tag">SAP</span><span class="tag">Power BI</span>
+        </div>
+        <ul class="checklist">
+          <li>1-on-1 support from senior consultants, not a chatbot or ticket queue</li>
+          <li>Help with deliverables, code reviews, debugging, and design decisions</li>
+          <li>Timings aligned to US and GCC working hours</li>
+          <li>Hourly or monthly plans, confidential and flexible</li>
+        </ul>
+        <a href="#contact" class="panel-cta">Get matched with a consultant &rarr;</a>
+      </div>
+      <div class="panel" id="sap">
+        <span class="ptag">For Enterprises</span>
+        <h3>SAP Support &amp; Implementation</h3>
+        <p class="desc">End-to-end SAP delivery — from greenfield implementation to ECC-to-S/4HANA migration to ongoing application management support.</p>
+        <div class="taglist">
+          <span class="tag">S/4HANA</span><span class="tag">FICO</span><span class="tag">MM</span><span class="tag">SD</span>
+          <span class="tag">ABAP</span><span class="tag">BASIS</span><span class="tag">Fiori</span><span class="tag">AMS</span>
+        </div>
+        <ul class="checklist">
+          <li>Implementation and rollout across GCC and US entities</li>
+          <li>ECC to S/4HANA migration and upgrade planning</li>
+          <li>Functional &amp; technical consulting by module</li>
+          <li>Ongoing AMS support, on-call SAP job support for your team</li>
+        </ul>
+        <a href="#contact" class="panel-cta">Scope your SAP engagement &rarr;</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GLOBAL REACH / SIGNATURE CLOCK STRIP -->
+<section id="reach">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow">Global Reach</div>
+      <h2>Built around your working hours, not ours.</h2>
+      <p>Our teams overlap deliberately with the Gulf morning and the US afternoon — so support is never a next-day email.</p>
+    </div>
+    <div class="zone-strip">
+      <div class="zone-card">
+        <div class="zc-city">Delivery Hub &middot; India</div>
+        <div class="zc-time" id="zc-ist">--:--</div>
+        <div class="zc-note">Core engineering &amp; SAP delivery base</div>
+      </div>
+      <div class="zone-card">
+        <div class="zc-city">GCC &middot; Dubai / Riyadh</div>
+        <div class="zc-time" id="zc-gcc">--:--</div>
+        <div class="zc-note">On-ground coordination for Gulf clients</div>
+      </div>
+      <div class="zone-card">
+        <div class="zc-city">US &middot; Eastern Time</div>
+        <div class="zc-time" id="zc-us">--:--</div>
+        <div class="zc-note">Evening &amp; overnight coverage for US teams</div>
+      </div>
+    </div>
+    <div class="reach-foot"><span class="dot"></span> Live session slots open across all three windows, most days of the week</div>
+  </div>
+</section>
+
+<!-- INDUSTRIES / MARKETS -->
+<section id="industries">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow">Markets We Serve</div>
+      <h2>Deep in two markets, not spread across twenty.</h2>
+    </div>
+    <div class="industry-grid">
+      <div class="icard">
+        <div class="iflag">United Arab Emirates &amp; Saudi Arabia</div>
+        <h4>GCC Enterprise</h4>
+        <p>SAP implementation and AMS support for enterprises running finance, supply chain, and HR on SAP across UAE and KSA entities.</p>
+      </div>
+      <div class="icard">
+        <div class="iflag">United States</div>
+        <h4>US Professionals</h4>
+        <p>Job support for professionals and new hires across US-based teams, matched to consultants during US working hours.</p>
+      </div>
+      <div class="icard">
+        <div class="iflag">GCC &harr; US</div>
+        <h4>Cross-Border Rollouts</h4>
+        <p>Programs spanning a Gulf headquarters and a US subsidiary — one team, one standard, coordinated across both clocks.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section id="process">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow">How It Works</div>
+      <h2>From first call to ongoing coverage.</h2>
+    </div>
+    <div class="process-row">
+      <div class="pstep"><div class="pnum">01</div><h4>Discovery call</h4><p>Tell us the module, tool, or project challenge you're facing.</p></div>
+      <div class="pstep"><div class="pnum">02</div><h4>Consultant match</h4><p>We pair you with a senior consultant who's shipped this exact work before.</p></div>
+      <div class="pstep"><div class="pnum">03</div><h4>Kickoff session</h4><p>First live session scheduled inside your working window, GCC or US.</p></div>
+      <div class="pstep"><div class="pnum">04</div><h4>Ongoing support</h4><p>Hourly, monthly, or full AMS coverage — scaled to what you need.</p></div>
+      <div class="pstep"><div class="pnum">05</div><h4>Review &amp; scale</h4><p>Regular check-ins to adjust scope as your project or rollout evolves.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS (sample placeholders) -->
+<section id="testimonials">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow">Client Voices</div>
+      <h2>What teams say once the support becomes routine.</h2>
+    </div>
+    <div class="testi-grid">
+      <div class="testi">
+        <q>"CIRA has been very responsive whenever I needed support. The team understood the SAP requirements quickly and helped me complete tasks with clear and practical guidance."</q>
+        <div class="who">SAP Functional Consultant &middot; United States</div>
+      </div>
+      <div class="testi">
+        <q>"CIRA provided reliable SAP functional support throughout our engagement. Their team was professional, responsive, and able to work effectively with our project timelines."</q>
+        <div class="who">Project Manager &middot; GCC</div>
+      </div>
+      <div class="testi">
+        <q>"Working with CIRA has been smooth and convenient. Their availability across US and India time zones made it easy to get support when we needed it."</q>
+        <div class="who">SAP Consultant &middot; United States</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow">Get In Touch</div>
+      <h2>Book a session, or scope an SAP engagement.</h2>
+    </div>
+    <div class="contact-grid">
+      <div class="contact-info">
+        <div class="row">
+          <div class="k">Email</div>
+          <div class="v">rajesh.p@ciratechsystem.com</div>
+        </div>
+        <div class="row">
+          <div class="k">IST Line</div>
+          <div class="v">+91 9989714488</div>
+        </div>
+        <div class="row">
+          <div class="k">Response Time</div>
+          <div class="v">Same working day, GCC and US hours</div>
+        </div>
+        <div class="row">
+          <div class="k">LinkedIn</div>
+          <div class="v"><a class="li-link" href="https://www.linkedin.com/company/cira-tech-systems-opc-private-limited/" target="_blank" rel="noopener" style="color:var(--teal);font-weight:600;"><svg width="15" height="15" viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>CIRA Tech Systems</a></div>
+        </div>
+      </div>
+      <form id="contactForm" onsubmit="return sendContactEmail(event);">
+        <div class="form-row">
+          <div class="field"><label for="name">Full name</label><input id="name" type="text" placeholder="Your name" required></div>
+          <div class="field"><label for="email">Email</label><input id="email" type="email" placeholder="you@company.com" required></div>
+        </div>
+        <div class="form-row">
+          <div class="field"><label for="need">I'm looking for</label>
+            <select id="need">
+              <option>Job Support</option>
+              <option>SAP Implementation</option>
+              <option>SAP AMS / Support</option>
+              <option>Something else</option>
+            </select>
+          </div>
+          <div class="field"><label for="region">My region</label>
+            <select id="region">
+              <option>GCC — UAE</option>
+              <option>GCC — Saudi Arabia</option>
+              <option>GCC — Qatar / Other</option>
+              <option>United States</option>
+              <option>Other</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="field full"><label for="msg">What do you need help with?</label><textarea id="msg" placeholder="Module, technology, or project details" required></textarea></div>
+        </div>
+        <div class="submit-row">
+          <button type="submit" class="btn btn-primary">Send Request</button>
+          <span class="form-note">Opens your email app with this pre-filled, ready to send.</span>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="brand" style="font-size:17px;gap:3px;"><img class="mark" style="width:40px;height:40px;" src="../assets/cira.png" alt="CIRA Tech Systems"> CIRA Tech Systems Ltd</div>
+      <div class="foot-links">
+        <a href="#about">About</a>
+        <a href="#job-support">Job Support</a>
+        <a href="#sap">SAP Services</a>
+        <a href="#industries">Markets</a>
+        <a href="#contact">Contact</a>
+        <a class="li-link" href="https://www.linkedin.com/company/cira-tech-systems-opc-private-limited/" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>LinkedIn</a>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>&copy; 2026 CIRA Tech Systems Ltd.</span>
+      <span class="mono">GCC &middot; US &middot; Remote</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Mobile nav toggle
+  const burger = document.getElementById('burger');
+  const navLinks = document.getElementById('navLinks');
+  burger.addEventListener('click', () => {
+    const open = navLinks.style.display === 'flex';
+    navLinks.style.display = open ? 'none' : 'flex';
+    navLinks.style.flexDirection = 'column';
+    navLinks.style.position = 'absolute';
+    navLinks.style.top = '64px';
+    navLinks.style.right = '20px';
+    navLinks.style.background = '#FAF8F3';
+    navLinks.style.border = '1px solid #E1D9C6';
+    navLinks.style.padding = '16px 22px';
+    navLinks.style.gap = '14px';
+    navLinks.style.zIndex = '200';
+  });
+
+  // Contact form: open a pre-filled mailto: with the visitor's request
+  function sendContactEmail(event) {
+    event.preventDefault();
+    const name = document.getElementById('name').value.trim();
+    const email = document.getElementById('email').value.trim();
+    const need = document.getElementById('need').value;
+    const region = document.getElementById('region').value;
+    const msg = document.getElementById('msg').value.trim();
+
+    const subject = `CIRA enquiry — ${need}`;
+    const body =
+      `Name: ${name}\n` +
+      `Email: ${email}\n` +
+      `Looking for: ${need}\n` +
+      `Region: ${region}\n\n` +
+      msg;
+
+    window.location.href =
+      `mailto:rajesh.p@ciratechsystem.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    return false;
+  }
+
+  // Active section highlight
+  const sections = document.querySelectorAll('section[id]');
+  const navItems = document.querySelectorAll('nav.links a[href^="#"]');
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        navItems.forEach(a => a.classList.remove('active'));
+        const match = document.querySelector(`nav.links a[href="#${entry.target.id}"]`);
+        if (match) match.classList.add('active');
+      }
+    });
+  }, { rootMargin: '-40% 0px -55% 0px' });
+  sections.forEach(s => obs.observe(s));
+
+  // Live clocks: IST, Gulf (GST), US Eastern
+  function pad(n){ return n.toString().padStart(2,'0'); }
+  function fmt(date, tz){
+    return new Intl.DateTimeFormat('en-US', {
+      hour: '2-digit', minute: '2-digit', hour12: true, timeZone: tz
+    }).format(date);
+  }
+  function updateClocks(){
+    const now = new Date();
+    const ist = fmt(now, 'Asia/Kolkata');
+    const gcc = fmt(now, 'Asia/Dubai');
+    const us  = fmt(now, 'America/New_York');
+    ['clock-ist','zc-ist'].forEach(id => document.getElementById(id).textContent = ist);
+    ['clock-gcc','zc-gcc'].forEach(id => document.getElementById(id).textContent = gcc);
+    ['clock-us','zc-us'].forEach(id => document.getElementById(id).textContent = us);
+  }
+  updateClocks();
+  setInterval(updateClocks, 30000);
+</script>
+
+</body>
+</html>

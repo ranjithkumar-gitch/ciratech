@@ -1,16 +1,15 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 
-// section widgets generated from HTML reference
+import 'theme/app_colors.dart';
 import 'widgets/nav_bar.dart';
 import 'widgets/hero_section.dart';
-import 'widgets/marquee_section.dart';
 import 'widgets/about_section.dart';
 import 'widgets/services_section.dart';
-import 'widgets/expertise_section.dart';
-import 'widgets/why_us_section.dart';
+import 'widgets/reach_section.dart';
+import 'widgets/industries_section.dart';
 import 'widgets/process_section.dart';
-import 'widgets/cta_section.dart';
+import 'widgets/testimonials_section.dart';
 import 'widgets/contact_section.dart';
 import 'widgets/footer.dart';
 
@@ -23,73 +22,19 @@ class MyApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    const primary = Color(0xFF0F4C81);
-    const accent = Color(0xFF0AA6A6);
-    const surface = Color(0xFFF4F7FB);
-
-    final colorScheme = ColorScheme.fromSeed(
-      seedColor: primary,
-      brightness: Brightness.light,
-      primary: primary,
-      secondary: accent,
-      surface: Colors.white,
-    );
-
     return MaterialApp(
       title: 'CIRA Tech Systems',
       debugShowCheckedModeBanner: false,
       theme: ThemeData(
         useMaterial3: true,
-        primaryColor: primary,
-        scaffoldBackgroundColor: surface,
-        fontFamily: GoogleFonts.manrope().fontFamily,
-        textTheme: GoogleFonts.manropeTextTheme().copyWith(
-          displayLarge: GoogleFonts.spaceGrotesk(
-            fontWeight: FontWeight.w700,
-            letterSpacing: -1.2,
-          ),
-          displayMedium: GoogleFonts.spaceGrotesk(
-            fontWeight: FontWeight.w700,
-            letterSpacing: -0.9,
-          ),
-          headlineMedium: GoogleFonts.spaceGrotesk(
-            fontWeight: FontWeight.w700,
-            letterSpacing: -0.6,
-          ),
-        ),
-        colorScheme: colorScheme,
-        elevatedButtonTheme: ElevatedButtonThemeData(
-          style: ElevatedButton.styleFrom(
-            elevation: 0,
-            padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 16),
-            shape: RoundedRectangleBorder(
-              borderRadius: BorderRadius.circular(14),
-            ),
-            textStyle: GoogleFonts.manrope(
-              fontSize: 15,
-              fontWeight: FontWeight.w700,
-            ),
-          ),
-        ),
-        outlinedButtonTheme: OutlinedButtonThemeData(
-          style: OutlinedButton.styleFrom(
-            padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 16),
-            shape: RoundedRectangleBorder(
-              borderRadius: BorderRadius.circular(14),
-            ),
-            side: BorderSide(color: primary.withValues(alpha: 0.35)),
-            textStyle: GoogleFonts.manrope(
-              fontSize: 15,
-              fontWeight: FontWeight.w700,
-            ),
-          ),
-        ),
-        cardTheme: CardThemeData(
-          elevation: 0,
-          color: Colors.white,
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(20),
-          ),
+        scaffoldBackgroundColor: AppColors.bg,
+        fontFamily: GoogleFonts.ibmPlexSans().fontFamily,
+        colorScheme: ColorScheme.fromSeed(
+          seedColor: AppColors.navyDeep,
+          brightness: Brightness.light,
+          primary: AppColors.navyDeep,
+          secondary: AppColors.accentCyan,
+          surface: AppColors.panel,
         ),
       ),
       home: const HomePage(),
@@ -109,9 +54,10 @@ class _HomePageState extends State<HomePage> with TickerProviderStateMixin {
   final Map<String, GlobalKey> _sectionKeys = {
     'home': GlobalKey(),
     'about': GlobalKey(),
-    'services': GlobalKey(),
-    'expertise': GlobalKey(),
-    'why-us': GlobalKey(),
+    'job-support': GlobalKey(),
+    'sap': GlobalKey(),
+    'reach': GlobalKey(),
+    'industries': GlobalKey(),
     'process': GlobalKey(),
     'contact': GlobalKey(),
   };
@@ -123,7 +69,7 @@ class _HomePageState extends State<HomePage> with TickerProviderStateMixin {
   void initState() {
     super.initState();
     _heroAnimationController = AnimationController(
-      duration: const Duration(milliseconds: 1500),
+      duration: const Duration(milliseconds: 900),
       vsync: this,
     );
 
@@ -132,7 +78,7 @@ class _HomePageState extends State<HomePage> with TickerProviderStateMixin {
     );
 
     _heroSlideAnimation =
-        Tween<Offset>(begin: const Offset(0, 0.3), end: Offset.zero).animate(
+        Tween<Offset>(begin: const Offset(0, 0.08), end: Offset.zero).animate(
           CurvedAnimation(
             parent: _heroAnimationController,
             curve: Curves.easeOut,
@@ -162,44 +108,54 @@ class _HomePageState extends State<HomePage> with TickerProviderStateMixin {
 
   @override
   Widget build(BuildContext context) {
-    // final screenWidth = MediaQuery.of(context).size.width; // not currently used
-
     return Scaffold(
-      body: SingleChildScrollView(
-        controller: _scrollController,
-        child: Column(
-          children: [
-            NavBar(onNavigate: _scrollToSection),
-            Container(
-              key: _sectionKeys['home'],
-              child: HeroSection(
-                fadeAnimation: _heroFadeAnimation,
-                slideAnimation: _heroSlideAnimation,
+      body: Column(
+        children: [
+          NavBar(onNavigate: _scrollToSection),
+          Expanded(
+            child: SingleChildScrollView(
+              controller: _scrollController,
+              child: Column(
+                children: [
+                  Container(
+                    key: _sectionKeys['home'],
+                    child: HeroSection(
+                      fadeAnimation: _heroFadeAnimation,
+                      slideAnimation: _heroSlideAnimation,
+                      onNavigate: _scrollToSection,
+                    ),
+                  ),
+                  Container(
+                    key: _sectionKeys['about'],
+                    child: const AboutSection(),
+                  ),
+                  ServicesSection(
+                    jobSupportKey: _sectionKeys['job-support']!,
+                    sapKey: _sectionKeys['sap']!,
+                  ),
+                  Container(
+                    key: _sectionKeys['reach'],
+                    child: const ReachSection(),
+                  ),
+                  Container(
+                    key: _sectionKeys['industries'],
+                    child: const IndustriesSection(),
+                  ),
+                  Container(
+                    key: _sectionKeys['process'],
+                    child: const ProcessSection(),
+                  ),
+                  const TestimonialsSection(),
+                  Container(
+                    key: _sectionKeys['contact'],
+                    child: const ContactSection(),
+                  ),
+                  Footer(onNavigate: _scrollToSection),
+                ],
               ),
             ),
-            const MarqueeSection(),
-            Container(key: _sectionKeys['about'], child: const AboutSection()),
-            Container(
-              key: _sectionKeys['services'],
-              child: const ServicesSection(),
-            ),
-            Container(
-              key: _sectionKeys['expertise'],
-              child: const ExpertiseSection(),
-            ),
-            Container(key: _sectionKeys['why-us'], child: const WhyUsSection()),
-            Container(
-              key: _sectionKeys['process'],
-              child: const ProcessSection(),
-            ),
-            const CTASection(),
-            Container(
-              key: _sectionKeys['contact'],
-              child: const ContactSection(),
-            ),
-            const Footer(),
-          ],
-        ),
+          ),
+        ],
       ),
     );
   }

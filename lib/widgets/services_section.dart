@@ -1,319 +1,209 @@
 import 'package:flutter/material.dart';
-import 'package:google_fonts/google_fonts.dart';
+import '../theme/app_colors.dart';
+import 'common.dart';
 
 class ServicesSection extends StatelessWidget {
-  const ServicesSection({super.key});
+  final GlobalKey jobSupportKey;
+  final GlobalKey sapKey;
+  const ServicesSection({
+    super.key,
+    required this.jobSupportKey,
+    required this.sapKey,
+  });
 
   @override
   Widget build(BuildContext context) {
     return Container(
       decoration: const BoxDecoration(
-        gradient: LinearGradient(
-          begin: Alignment.topCenter,
-          end: Alignment.bottomCenter,
-          colors: [Color(0xFFF2F7FC), Color(0xFFF6FAFD)],
-        ),
+        color: AppColors.bg,
+        border: Border(top: BorderSide(color: AppColors.line)),
       ),
-      padding: const EdgeInsets.symmetric(vertical: 56, horizontal: 24),
-      child: Center(
-        child: ConstrainedBox(
-          constraints: const BoxConstraints(maxWidth: 1220),
-          child: Column(
-            children: [
-              const _SectionHeader(
-                tag: 'WHAT WE DO',
-                title: 'Our Core Services',
-                desc:
-                    'From strategy to execution, we provide comprehensive technology services tailored to your business needs.',
-                dark: false,
-              ),
-              const SizedBox(height: 30),
-              Wrap(
-                spacing: 18,
-                runSpacing: 18,
-                children: const [
-                  ServiceCard(
-                    icon: Icons.bolt_rounded,
-                    title: 'AI Development Consulting',
-                    badge: 'Most Popular',
-                    description:
-                        'We design and implement AI-powered solutions from copilots and recommendation engines to computer vision and predictive analytics.',
-                    items: [
-                      'LLM Integration and Fine-tuning',
-                      'AI Product Strategy and Roadmapping',
-                      'MLOps and Model Deployment',
-                      'RAG Pipelines and Vector Databases',
-                    ],
-                  ),
-                  ServiceCard(
-                    icon: Icons.phone_android_rounded,
-                    title: 'Flutter Development',
-                    description:
-                        'High-performance cross-platform apps built with Flutter and Dart from MVP launches to enterprise-grade digital products.',
-                    items: [
-                      'iOS and Android App Development',
-                      'Flutter Web and Desktop Apps',
-                      'State Management and Architecture',
-                      'Firebase and Backend Integration',
-                    ],
-                  ),
-                  ServiceCard(
-                    icon: Icons.settings_suggest_rounded,
-                    title: 'On-Job Support',
-                    description:
-                        'Embedded technical experts who work with your in-house teams to accelerate delivery and upskill engineers.',
-                    items: [
-                      'Dedicated Senior Developer Support',
-                      'Code Review and Architecture Audits',
-                      'Sprint-based Pair Programming',
-                      'Technical Mentorship Programs',
-                    ],
-                  ),
-                  ServiceCard(
-                    icon: Icons.groups_rounded,
-                    title: 'Staffing Solutions',
-                    description:
-                        'A curated pool of pre-vetted AI and Flutter specialists to join your team on contract or permanent roles.',
-                    items: [
-                      'Contract and Permanent Staffing',
-                      'AI ML Engineers and Data Scientists',
-                      'Flutter and Dart Developers',
-                      'Technical Screening and Vetting',
-                    ],
-                  ),
-                  ServiceCard(
-                    icon: Icons.cloud_done_rounded,
-                    title: 'Cloud and DevOps',
-                    description:
-                        'Scalable cloud infrastructure and CI/CD pipelines that keep your AI models and app backends reliable at any scale.',
-                    items: [
-                      'AWS, GCP, and Azure Setup',
-                      'Docker and Kubernetes Deployment',
-                      'CI CD Pipeline Automation',
-                      'Monitoring and Observability',
-                    ],
-                  ),
-                  ServiceCard(
-                    icon: Icons.transform_rounded,
-                    title: 'Digital Transformation',
-                    description:
-                        'Modernization consulting for legacy systems, process automation, and AI adoption across business operations.',
-                    items: [
-                      'Legacy System Modernization',
-                      'Process Automation with AI',
-                      'API Design and Microservices',
-                      'Technology Roadmap Planning',
-                    ],
-                  ),
-                ],
-              ),
-            ],
+      child: Column(
+        children: [
+          SectionWrap(
+            padding: const EdgeInsets.fromLTRB(32, 96, 32, 52),
+            child: const SectionHead(
+              eyebrow: 'What We Do',
+              title: 'Two services. One standard of support.',
+              paragraph:
+                  "Whether you're an individual navigating a live project, or an enterprise running SAP across borders, you get the same thing: a senior consultant, matched to your problem, on your schedule.",
+            ),
           ),
-        ),
+          Center(
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(maxWidth: kMaxContentWidth),
+              child: Container(
+                decoration: const BoxDecoration(
+                  border: Border.fromBorderSide(
+                    BorderSide(color: AppColors.line),
+                  ),
+                ),
+                child: LayoutBuilder(
+                  builder: (context, constraints) {
+                    final isMobile = constraints.maxWidth < 920;
+                    final job = Container(
+                      key: jobSupportKey,
+                      child: _ServicePanel(
+                        tag: 'For Professionals',
+                        title: 'Job Support',
+                        desc:
+                            'Real-time, 1-on-1 remote support for working professionals and new hires facing live project challenges — across multiple domains and tools.',
+                        tags: const [
+                          'Java',
+                          'Python',
+                          'AWS',
+                          'Azure',
+                          'DevOps',
+                          'Salesforce',
+                          'SAP',
+                          'Power BI',
+                        ],
+                        checklist: const [
+                          '1-on-1 support from senior consultants, not a chatbot or ticket queue',
+                          'Help with deliverables, code reviews, debugging, and design decisions',
+                          'Timings aligned to US and GCC working hours',
+                          'Hourly or monthly plans, confidential and flexible',
+                        ],
+                        cta: 'Get matched with a consultant',
+                        showBorder: !isMobile,
+                      ),
+                    );
+                    final sap = Container(
+                      key: sapKey,
+                      child: _ServicePanel(
+                        tag: 'For Enterprises',
+                        title: 'SAP Support & Implementation',
+                        desc:
+                            'End-to-end SAP delivery — from greenfield implementation to ECC-to-S/4HANA migration to ongoing application management support.',
+                        tags: const [
+                          'S/4HANA',
+                          'FICO',
+                          'MM',
+                          'SD',
+                          'ABAP',
+                          'BASIS',
+                          'Fiori',
+                          'AMS',
+                        ],
+                        checklist: const [
+                          'Implementation and rollout across GCC and US entities',
+                          'ECC to S/4HANA migration and upgrade planning',
+                          'Functional & technical consulting by module',
+                          'Ongoing AMS support, on-call SAP job support for your team',
+                        ],
+                        cta: 'Scope your SAP engagement',
+                        showBorder: false,
+                      ),
+                    );
+                    if (isMobile) {
+                      return Column(children: [job, sap]);
+                    }
+                    return Row(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Expanded(child: job),
+                        Expanded(child: sap),
+                      ],
+                    );
+                  },
+                ),
+              ),
+            ),
+          ),
+        ],
       ),
     );
   }
 }
 
-class _SectionHeader extends StatelessWidget {
+class _ServicePanel extends StatelessWidget {
   final String tag;
   final String title;
   final String desc;
-  final bool dark;
-  const _SectionHeader({
+  final List<String> tags;
+  final List<String> checklist;
+  final String cta;
+  final bool showBorder;
+  const _ServicePanel({
     required this.tag,
     required this.title,
     required this.desc,
-    required this.dark,
+    required this.tags,
+    required this.checklist,
+    required this.cta,
+    required this.showBorder,
   });
 
   @override
   Widget build(BuildContext context) {
-    return Column(
-      children: [
-        Text(
-          tag,
-          style: GoogleFonts.manrope(
-            fontSize: 12,
-            color: const Color(0xFF607489),
-            letterSpacing: 1.2,
-            fontWeight: FontWeight.w800,
-          ),
-        ),
-        const SizedBox(height: 8),
-        Text(
-          title,
-          textAlign: TextAlign.center,
-          style: GoogleFonts.spaceGrotesk(
-            fontSize: 36,
-            fontWeight: FontWeight.w700,
-            color: const Color(0xFF0F2037),
-          ),
-        ),
-        const SizedBox(height: 10),
-        ConstrainedBox(
-          constraints: const BoxConstraints(maxWidth: 760),
-          child: Text(
-            desc,
-            textAlign: TextAlign.center,
-            style: GoogleFonts.manrope(
-              fontSize: 16,
-              height: 1.7,
-              color: const Color(0xFF3D516A),
+    return Container(
+      padding: const EdgeInsets.fromLTRB(40, 44, 40, 44),
+      decoration: BoxDecoration(
+        color: AppColors.panel,
+        border: showBorder
+            ? const Border(right: BorderSide(color: AppColors.line))
+            : null,
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            tag.toUpperCase(),
+            style: monoStyle(
+              fontSize: 11,
+              color: AppColors.accentCyan,
+              letterSpacing: 1.1,
             ),
           ),
-        ),
-      ],
-    );
-  }
-}
-
-class ServiceCard extends StatefulWidget {
-  final IconData icon;
-  final String title;
-  final String? badge;
-  final String description;
-  final List<String> items;
-
-  const ServiceCard({
-    required this.icon,
-    required this.title,
-    this.badge,
-    required this.description,
-    required this.items,
-    super.key,
-  });
-
-  @override
-  State<ServiceCard> createState() => _ServiceCardState();
-}
-
-class _ServiceCardState extends State<ServiceCard> {
-  bool _hover = false;
-
-  @override
-  Widget build(BuildContext context) {
-    return MouseRegion(
-      onEnter: (_) => setState(() => _hover = true),
-      onExit: (_) => setState(() => _hover = false),
-      child: AnimatedContainer(
-        duration: const Duration(milliseconds: 200),
-        transform: Matrix4.diagonal3Values(
-          _hover ? 1.015 : 1.0,
-          _hover ? 1.015 : 1.0,
-          1.0,
-        ),
-        width: 384,
-        constraints: const BoxConstraints(minHeight: 340),
-        padding: const EdgeInsets.all(20),
-        decoration: BoxDecoration(
-          color: Colors.white.withValues(alpha: 0.95),
-          borderRadius: BorderRadius.circular(20),
-          border: Border.all(
-            color: Theme.of(context).primaryColor.withValues(alpha: 0.12),
+          const SizedBox(height: 10),
+          Text(title, style: headingStyle(fontSize: 25)),
+          const SizedBox(height: 10),
+          Text(desc, style: bodyStyle(fontSize: 15, color: AppColors.inkSoft)),
+          Padding(
+            padding: const EdgeInsets.symmetric(vertical: 18),
+            child: Wrap(
+              spacing: 8,
+              runSpacing: 8,
+              children: [for (final t in tags) Chip2(label: t)],
+            ),
           ),
-          boxShadow: [
-            BoxShadow(
-              color: const Color(
-                0xFF12253B,
-              ).withValues(alpha: _hover ? 0.14 : 0.08),
-              blurRadius: _hover ? 28 : 18,
-              offset: Offset(0, _hover ? 14 : 8),
-            ),
-          ],
-        ),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            if (widget.badge != null)
-              Container(
-                padding: const EdgeInsets.symmetric(
-                  vertical: 6,
-                  horizontal: 10,
-                ),
-                decoration: BoxDecoration(
-                  gradient: const LinearGradient(
-                    colors: [Color(0xFF0F4C81), Color(0xFF0AA6A6)],
-                  ),
-                  borderRadius: BorderRadius.circular(999),
-                ),
-                child: Text(
-                  widget.badge!,
-                  style: GoogleFonts.manrope(
-                    fontSize: 12,
-                    color: Colors.white,
-                    fontWeight: FontWeight.w700,
-                  ),
-                ),
-              ),
-            const SizedBox(height: 8),
-            Icon(widget.icon, size: 38, color: Theme.of(context).primaryColor),
-            const SizedBox(height: 12),
-            Text(
-              widget.title,
-              style: GoogleFonts.spaceGrotesk(
-                fontSize: 23,
-                color: const Color(0xFF0F2038),
-                fontWeight: FontWeight.w700,
-              ),
-            ),
-            const SizedBox(height: 8),
-            Text(
-              widget.description,
-              style: GoogleFonts.manrope(
-                fontSize: 14,
-                height: 1.65,
-                color: const Color(0xFF3E536D),
-              ),
-            ),
-            const SizedBox(height: 12),
-            ...widget.items.map(
-              (i) => Padding(
-                padding: const EdgeInsets.only(bottom: 6),
-                child: Row(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Container(
-                      width: 18,
-                      alignment: Alignment.topCenter,
-                      child: const Icon(
-                        Icons.check_circle_rounded,
-                        size: 14,
-                        color: Color(0xFF0F4C81),
-                      ),
-                    ),
-                    Expanded(
-                      child: Text(
-                        i,
-                        style: GoogleFonts.manrope(
-                          fontSize: 14,
-                          fontWeight: FontWeight.w600,
-                          color: const Color(0xFF324861),
-                        ),
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-            ),
-            const SizedBox(height: 12),
-            TextButton(
-              onPressed: () {},
-              style: TextButton.styleFrom(
-                foregroundColor: Theme.of(context).primaryColor,
-                padding: EdgeInsets.zero,
-              ),
+          for (final item in checklist)
+            Padding(
+              padding: const EdgeInsets.only(bottom: 10),
               child: Row(
-                mainAxisSize: MainAxisSize.min,
-                children: const [
-                  Text('Get Started'),
-                  SizedBox(width: 6),
-                  Icon(Icons.arrow_forward_rounded, size: 16),
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    '✓ ',
+                    style: bodyStyle(
+                      fontSize: 14.5,
+                      weight: FontWeight.w700,
+                      color: AppColors.accentBlue,
+                    ),
+                  ),
+                  Expanded(child: Text(item, style: bodyStyle(fontSize: 14.5))),
                 ],
               ),
             ),
-          ],
-        ),
+          const SizedBox(height: 14),
+          InkWell(
+            onTap: () {},
+            child: Container(
+              decoration: const BoxDecoration(
+                border: Border(bottom: BorderSide(color: AppColors.accentBlue)),
+              ),
+              padding: const EdgeInsets.only(bottom: 2),
+              child: Text(
+                '$cta →',
+                style: bodyStyle(
+                  fontSize: 13.5,
+                  weight: FontWeight.w600,
+                  color: AppColors.navyDeep,
+                ),
+              ),
+            ),
+          ),
+        ],
       ),
     );
   }

@@ -1,68 +1,81 @@
 import 'package:flutter/material.dart';
-import 'package:google_fonts/google_fonts.dart';
+import '../theme/app_colors.dart';
+import '../utils/web_launch.dart';
+import 'common.dart';
 
-class ContactSection extends StatelessWidget {
+const _linkedInUrl =
+    'https://www.linkedin.com/company/cira-tech-systems-opc-private-limited/';
+const _contactEmail = 'rajesh.p@ciratechsystem.com';
+final _emailPattern = RegExp(r'^[^@\s]+@[^@\s]+\.[^@\s]+$');
+
+class ContactSection extends StatefulWidget {
   const ContactSection({super.key});
+
+  @override
+  State<ContactSection> createState() => _ContactSectionState();
+}
+
+class _ContactSectionState extends State<ContactSection> {
+  String _need = 'Job Support';
+  String _region = 'GCC — UAE';
+
+  static const _needs = [
+    'Job Support',
+    'SAP Implementation',
+    'SAP AMS / Support',
+    'Something else',
+  ];
+  static const _regions = [
+    'GCC — UAE',
+    'GCC — Saudi Arabia',
+    'GCC — Qatar / Other',
+    'United States',
+    'Other',
+  ];
 
   @override
   Widget build(BuildContext context) {
     return Container(
-      decoration: const BoxDecoration(
-        gradient: LinearGradient(
-          begin: Alignment.topCenter,
-          end: Alignment.bottomCenter,
-          colors: [Color(0xFFF4F8FD), Color(0xFFF8FBFE)],
-        ),
-      ),
-      padding: const EdgeInsets.symmetric(vertical: 56, horizontal: 24),
-      child: Center(
-        child: ConstrainedBox(
-          constraints: const BoxConstraints(maxWidth: 1200),
-          child: Column(
-            children: [
-              Text(
-                'LET\'S BUILD TOGETHER',
-                style: GoogleFonts.manrope(
-                  fontSize: 12,
-                  color: const Color(0xFF607489),
-                  letterSpacing: 1.2,
-                  fontWeight: FontWeight.w800,
-                ),
-              ),
-              const SizedBox(height: 10),
-              Text(
-                'Plan Your Next Release With Us',
-                textAlign: TextAlign.center,
-                style: GoogleFonts.spaceGrotesk(
-                  fontSize: 36,
-                  fontWeight: FontWeight.w700,
-                  color: const Color(0xFF0F2037),
-                ),
-              ),
-              const SizedBox(height: 28),
-              LayoutBuilder(
-                builder: (context, constraints) {
-                  final isNarrow = constraints.maxWidth < 860;
-                  return isNarrow
-                      ? Column(
-                          children: const [
-                            _ContactInfo(),
-                            SizedBox(height: 20),
-                            _ContactForm(),
-                          ],
-                        )
-                      : const Row(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Expanded(child: _ContactInfo()),
-                            SizedBox(width: 20),
-                            Expanded(child: _ContactForm()),
-                          ],
-                        );
-                },
-              ),
-            ],
-          ),
+      color: AppColors.panelAlt,
+      child: SectionWrap(
+        padding: const EdgeInsets.symmetric(vertical: 96, horizontal: 32),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            const SectionHead(
+              eyebrow: 'Get In Touch',
+              title: 'Book a session, or scope an SAP engagement.',
+            ),
+            const SizedBox(height: 48),
+            LayoutBuilder(
+              builder: (context, constraints) {
+                final isMobile = constraints.maxWidth < 920;
+                const info = _ContactInfo();
+                final form = _ContactForm(
+                  need: _need,
+                  region: _region,
+                  needs: _needs,
+                  regions: _regions,
+                  onNeedChanged: (v) => setState(() => _need = v),
+                  onRegionChanged: (v) => setState(() => _region = v),
+                );
+                if (isMobile) {
+                  return Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [info, const SizedBox(height: 32), form],
+                  );
+                }
+                return Row(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Expanded(flex: 85, child: info),
+                    const SizedBox(width: 56),
+                    Expanded(flex: 115, child: form),
+                  ],
+                );
+              },
+            ),
+          ],
         ),
       ),
     );
@@ -72,306 +85,379 @@ class ContactSection extends StatelessWidget {
 class _ContactInfo extends StatelessWidget {
   const _ContactInfo();
 
+  static const _rows = [
+    ('Email', _contactEmail, null),
+    ('IST Line', '+91 9989714488', null),
+
+    // ('GCC Line', '[+971 phone number]', null),
+    // ('US Line', '[+1 phone number]', null),
+    ('Response Time', 'Same working day, GCC and US hours', null),
+    ('LinkedIn', 'CIRA Tech Systems', _linkedInUrl),
+  ];
+
   @override
   Widget build(BuildContext context) {
-    return Container(
-      padding: const EdgeInsets.all(22),
-      decoration: BoxDecoration(
-        color: Colors.white,
-        borderRadius: BorderRadius.circular(20),
-        border: Border.all(
-          color: Theme.of(context).primaryColor.withValues(alpha: 0.12),
-        ),
-        boxShadow: [
-          BoxShadow(
-            color: const Color(0xFF132238).withValues(alpha: 0.08),
-            blurRadius: 18,
-            offset: const Offset(0, 8),
-          ),
-        ],
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          _infoItem(
-            context,
-            Icons.location_on_rounded,
-            'Location',
-            'Hyderabad, Telangana, India',
-          ),
-          _infoItem(
-            context,
-            Icons.email_rounded,
-            'Email',
-            'rajesh@ciratechsystems.com',
-          ),
-          _infoItem(context, Icons.phone_rounded, 'Phone', '+91 99897 14488'),
-          _infoItem(
-            context,
-            Icons.access_time_rounded,
-            'Working Hours',
-            'Mon-Fri, 9 AM - 7 PM IST',
-          ),
-          const SizedBox(height: 14),
-          Row(
-            children: const [
-              _SocialButton(icon: Icons.business, bg: Color(0xFF0A66C2)),
-              SizedBox(width: 10),
-              _SocialButton(
-                icon: Icons.alternate_email_rounded,
-                bg: Color(0xFF1D9BF0),
-              ),
-              SizedBox(width: 10),
-              _SocialButton(icon: Icons.code_rounded, bg: Color(0xFF111827)),
-            ],
-          ),
-        ],
-      ),
-    );
-  }
-
-  Widget _infoItem(
-    BuildContext context,
-    IconData icon,
-    String label,
-    String value,
-  ) {
-    return Padding(
-      padding: const EdgeInsets.symmetric(vertical: 8),
-      child: Row(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Container(
-            width: 34,
-            height: 34,
-            decoration: BoxDecoration(
-              color: Theme.of(context).primaryColor.withValues(alpha: 0.10),
-              borderRadius: BorderRadius.circular(10),
-            ),
-            alignment: Alignment.center,
-            child: Icon(icon, size: 18, color: Theme.of(context).primaryColor),
-          ),
-          const SizedBox(width: 10),
-          Expanded(
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        for (final r in _rows)
+          Padding(
+            padding: const EdgeInsets.only(bottom: 26),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  label,
-                  style: GoogleFonts.manrope(
-                    fontWeight: FontWeight.w700,
-                    color: const Color(0xFF1E334C),
+                  r.$1.toUpperCase(),
+                  style: monoStyle(
+                    fontSize: 11,
+                    color: AppColors.accentCyan,
+                    letterSpacing: 0.9,
                   ),
                 ),
-                Text(
-                  value,
-                  style: GoogleFonts.manrope(
-                    color: const Color(0xFF4D627A),
-                    fontWeight: FontWeight.w600,
-                  ),
-                ),
+                const SizedBox(height: 6),
+                if (r.$3 != null)
+                  InkWell(
+                    onTap: () => openExternalLink(Uri.parse(r.$3!)),
+                    child: Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        const LinkedInIcon(size: 16),
+                        const SizedBox(width: 8),
+                        Text(
+                          r.$2,
+                          style: bodyStyle(
+                            fontSize: 15.5,
+                            weight: FontWeight.w600,
+                            color: AppColors.accentBlue,
+                          ),
+                        ),
+                      ],
+                    ),
+                  )
+                else
+                  Text(r.$2, style: bodyStyle(fontSize: 15.5)),
               ],
             ),
           ),
-        ],
-      ),
-    );
-  }
-}
-
-class _SocialButton extends StatelessWidget {
-  final IconData icon;
-  final Color bg;
-
-  const _SocialButton({required this.icon, required this.bg});
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      width: 36,
-      height: 36,
-      decoration: BoxDecoration(color: bg, shape: BoxShape.circle),
-      alignment: Alignment.center,
-      child: Icon(icon, color: Colors.white, size: 17),
+      ],
     );
   }
 }
 
 class _ContactForm extends StatefulWidget {
-  const _ContactForm();
+  final String need;
+  final String region;
+  final List<String> needs;
+  final List<String> regions;
+  final ValueChanged<String> onNeedChanged;
+  final ValueChanged<String> onRegionChanged;
+  const _ContactForm({
+    required this.need,
+    required this.region,
+    required this.needs,
+    required this.regions,
+    required this.onNeedChanged,
+    required this.onRegionChanged,
+  });
 
   @override
-  _ContactFormState createState() => _ContactFormState();
+  State<_ContactForm> createState() => _ContactFormState();
 }
 
 class _ContactFormState extends State<_ContactForm> {
   final _formKey = GlobalKey<FormState>();
+  final _nameController = TextEditingController();
+  final _emailController = TextEditingController();
+  final _messageController = TextEditingController();
+
+  @override
+  void dispose() {
+    _nameController.dispose();
+    _emailController.dispose();
+    _messageController.dispose();
+    super.dispose();
+  }
+
+  Future<void> _submit() async {
+    if (!_formKey.currentState!.validate()) return;
+
+    final subject = 'CIRA enquiry — ${widget.need}';
+    final body =
+        'Name: ${_nameController.text}\n'
+        'Email: ${_emailController.text}\n'
+        'Looking for: ${widget.need}\n'
+        'Region: ${widget.region}\n\n'
+        '${_messageController.text}';
+
+    final uri = Uri(
+      scheme: 'mailto',
+      path: _contactEmail,
+      query:
+          'subject=${Uri.encodeComponent(subject)}&body=${Uri.encodeComponent(body)}',
+    );
+
+    final opened = await openMailto(uri);
+    if (!mounted) return;
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(
+        content: Text(
+          opened
+              ? 'Opening your email app with this request pre-filled…'
+              : "Couldn't open an email app — please email $_contactEmail directly.",
+        ),
+      ),
+    );
+  }
 
   @override
   Widget build(BuildContext context) {
     return Container(
-      padding: const EdgeInsets.all(22),
+      padding: const EdgeInsets.all(32),
       decoration: BoxDecoration(
-        color: Colors.white,
-        borderRadius: BorderRadius.circular(20),
-        border: Border.all(
-          color: Theme.of(context).primaryColor.withValues(alpha: 0.12),
-        ),
+        color: AppColors.panel,
+        border: Border.all(color: AppColors.line),
         boxShadow: [
           BoxShadow(
-            color: const Color(0xFF132238).withValues(alpha: 0.08),
-            blurRadius: 18,
-            offset: const Offset(0, 8),
+            color: AppColors.navyDeep.withValues(alpha: 0.06),
+            blurRadius: 30,
+            offset: const Offset(0, 14),
           ),
         ],
       ),
       child: Form(
         key: _formKey,
         child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             LayoutBuilder(
               builder: (context, constraints) {
-                final isNarrow = constraints.maxWidth < 420;
-                return isNarrow
+                final stack = constraints.maxWidth < 480;
+                final name = _Field(
+                  label: 'Full name',
+                  hint: 'Your name',
+                  controller: _nameController,
+                  validator: (v) =>
+                      (v == null || v.trim().isEmpty) ? 'Required' : null,
+                );
+                final email = _Field(
+                  label: 'Email',
+                  hint: 'you@company.com',
+                  controller: _emailController,
+                  keyboardType: TextInputType.emailAddress,
+                  validator: (v) {
+                    if (v == null || v.trim().isEmpty) return 'Required';
+                    if (!_emailPattern.hasMatch(v.trim())) {
+                      return 'Enter a valid email';
+                    }
+                    return null;
+                  },
+                );
+                return stack
                     ? Column(
-                        children: [
-                          _buildTextField('Full Name'),
-                          const SizedBox(height: 12),
-                          _buildTextField(
-                            'Email Address',
-                            type: TextInputType.emailAddress,
-                          ),
-                        ],
+                        children: [name, const SizedBox(height: 16), email],
                       )
                     : Row(
                         children: [
-                          Expanded(child: _buildTextField('Full Name')),
-                          const SizedBox(width: 12),
-                          Expanded(
-                            child: _buildTextField(
-                              'Email Address',
-                              type: TextInputType.emailAddress,
-                            ),
-                          ),
+                          Expanded(child: name),
+                          const SizedBox(width: 16),
+                          Expanded(child: email),
                         ],
                       );
               },
             ),
-            const SizedBox(height: 12),
-            _buildDropdown(),
-            const SizedBox(height: 12),
-            _buildTextArea(),
-            const SizedBox(height: 14),
-            ElevatedButton.icon(
-              style: ElevatedButton.styleFrom(
-                backgroundColor: Theme.of(context).primaryColor,
-                foregroundColor: Colors.white,
-                minimumSize: const Size(double.infinity, 52),
-                textStyle: GoogleFonts.manrope(
-                  fontSize: 16,
-                  fontWeight: FontWeight.w700,
-                ),
-              ),
-              onPressed: () {},
-              icon: const Icon(Icons.send_rounded),
-              label: const Text('Send Message'),
+            const SizedBox(height: 16),
+            LayoutBuilder(
+              builder: (context, constraints) {
+                final stack = constraints.maxWidth < 480;
+                final needField = _DropdownField(
+                  label: "I'm looking for",
+                  value: widget.need,
+                  options: widget.needs,
+                  onChanged: widget.onNeedChanged,
+                );
+                final regionField = _DropdownField(
+                  label: 'My region',
+                  value: widget.region,
+                  options: widget.regions,
+                  onChanged: widget.onRegionChanged,
+                );
+                return stack
+                    ? Column(
+                        children: [
+                          needField,
+                          const SizedBox(height: 16),
+                          regionField,
+                        ],
+                      )
+                    : Row(
+                        children: [
+                          Expanded(child: needField),
+                          const SizedBox(width: 16),
+                          Expanded(child: regionField),
+                        ],
+                      );
+              },
             ),
-            const SizedBox(height: 8),
-            Text(
-              'Your information is secure and will never be shared.',
-              style: GoogleFonts.manrope(
-                fontSize: 12,
-                color: const Color(0xFF6B7F95),
-              ),
+            const SizedBox(height: 16),
+            _Field(
+              label: 'What do you need help with?',
+              hint: 'Module, technology, or project details',
+              maxLines: 4,
+              controller: _messageController,
+              validator: (v) =>
+                  (v == null || v.trim().isEmpty) ? 'Required' : null,
+            ),
+            const SizedBox(height: 22),
+            Wrap(
+              crossAxisAlignment: WrapCrossAlignment.center,
+              spacing: 16,
+              runSpacing: 10,
+              children: [
+                PrimaryButton(label: 'Send Request', onTap: _submit),
+                // Text(
+                //   'Opens your email app with this pre-filled, ready to send.',
+                //   style: bodyStyle(fontSize: 12, color: AppColors.inkSoft),
+                // ),
+              ],
             ),
           ],
         ),
       ),
     );
   }
+}
 
-  Widget _buildTextField(
-    String label, {
-    TextInputType type = TextInputType.text,
-  }) {
-    IconData icon;
-    switch (label) {
-      case 'Full Name':
-        icon = Icons.person_rounded;
-        break;
-      case 'Email Address':
-        icon = Icons.email_rounded;
-        break;
-      default:
-        icon = Icons.input_rounded;
-    }
-    return TextFormField(
-      keyboardType: type,
-      decoration: InputDecoration(
-        labelText: label,
-        border: const OutlineInputBorder(),
-        enabledBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(12),
-          borderSide: BorderSide(
-            color: Theme.of(context).primaryColor.withValues(alpha: 0.18),
+class _Field extends StatelessWidget {
+  final String label;
+  final String hint;
+  final int maxLines;
+  final TextEditingController? controller;
+  final TextInputType? keyboardType;
+  final String? Function(String?)? validator;
+  const _Field({
+    required this.label,
+    required this.hint,
+    this.maxLines = 1,
+    this.controller,
+    this.keyboardType,
+    this.validator,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(
+          label,
+          style: bodyStyle(
+            fontSize: 12.5,
+            weight: FontWeight.w600,
+            color: AppColors.inkSoft,
           ),
         ),
-        focusedBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(12),
-          borderSide: BorderSide(color: Theme.of(context).primaryColor),
+        const SizedBox(height: 6),
+        TextFormField(
+          controller: controller,
+          keyboardType: keyboardType,
+          validator: validator,
+          maxLines: maxLines,
+          style: bodyStyle(fontSize: 14.5),
+          decoration: InputDecoration(
+            hintText: hint,
+            hintStyle: bodyStyle(
+              fontSize: 14.5,
+              color: AppColors.inkSoft.withValues(alpha: 0.6),
+            ),
+            filled: true,
+            fillColor: Colors.white,
+            contentPadding: const EdgeInsets.symmetric(
+              horizontal: 12,
+              vertical: 11,
+            ),
+            border: OutlineInputBorder(
+              borderRadius: BorderRadius.circular(3),
+              borderSide: const BorderSide(color: AppColors.line),
+            ),
+            enabledBorder: OutlineInputBorder(
+              borderRadius: BorderRadius.circular(3),
+              borderSide: const BorderSide(color: AppColors.line),
+            ),
+            focusedBorder: OutlineInputBorder(
+              borderRadius: BorderRadius.circular(3),
+              borderSide: const BorderSide(
+                color: AppColors.accentBlue,
+                width: 2,
+              ),
+            ),
+          ),
         ),
-        prefixIcon: Icon(icon),
-      ),
-      validator: (v) => (v == null || v.isEmpty) ? 'Required' : null,
+      ],
     );
   }
+}
 
-  Widget _buildDropdown() {
-    return DropdownButtonFormField<String>(
-      decoration: InputDecoration(
-        labelText: 'Service Interested In',
-        border: const OutlineInputBorder(),
-        enabledBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(12),
-          borderSide: BorderSide(
-            color: Theme.of(context).primaryColor.withValues(alpha: 0.18),
+class _DropdownField extends StatelessWidget {
+  final String label;
+  final String value;
+  final List<String> options;
+  final ValueChanged<String> onChanged;
+  const _DropdownField({
+    required this.label,
+    required this.value,
+    required this.options,
+    required this.onChanged,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(
+          label,
+          style: bodyStyle(
+            fontSize: 12.5,
+            weight: FontWeight.w600,
+            color: AppColors.inkSoft,
           ),
         ),
-        focusedBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(12),
-          borderSide: BorderSide(color: Theme.of(context).primaryColor),
-        ),
-        prefixIcon: const Icon(Icons.list_rounded),
-      ),
-      items: [
-        'AI Development Consulting',
-        'Flutter Development',
-        'On-Job Support',
-        'Staffing Solutions',
-        'Cloud and DevOps',
-        'Digital Transformation',
-      ].map((e) => DropdownMenuItem(value: e, child: Text(e))).toList(),
-      onChanged: (v) {},
-    );
-  }
-
-  Widget _buildTextArea() {
-    return TextFormField(
-      maxLines: 5,
-      decoration: InputDecoration(
-        labelText: 'Tell Us About Your Project',
-        border: const OutlineInputBorder(),
-        enabledBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(12),
-          borderSide: BorderSide(
-            color: Theme.of(context).primaryColor.withValues(alpha: 0.18),
+        const SizedBox(height: 6),
+        DropdownButtonFormField<String>(
+          initialValue: value,
+          style: bodyStyle(fontSize: 14.5, color: AppColors.ink),
+          dropdownColor: AppColors.panel,
+          decoration: InputDecoration(
+            filled: true,
+            fillColor: Colors.white,
+            contentPadding: const EdgeInsets.symmetric(
+              horizontal: 12,
+              vertical: 11,
+            ),
+            border: OutlineInputBorder(
+              borderRadius: BorderRadius.circular(3),
+              borderSide: const BorderSide(color: AppColors.line),
+            ),
+            enabledBorder: OutlineInputBorder(
+              borderRadius: BorderRadius.circular(3),
+              borderSide: const BorderSide(color: AppColors.line),
+            ),
+            focusedBorder: OutlineInputBorder(
+              borderRadius: BorderRadius.circular(3),
+              borderSide: const BorderSide(
+                color: AppColors.accentBlue,
+                width: 2,
+              ),
+            ),
           ),
+          items: [
+            for (final o in options) DropdownMenuItem(value: o, child: Text(o)),
+          ],
+          onChanged: (v) {
+            if (v != null) onChanged(v);
+          },
         ),
-        focusedBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(12),
-          borderSide: BorderSide(color: Theme.of(context).primaryColor),
-        ),
-      ),
+      ],
     );
   }
 }
